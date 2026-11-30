@@ -239,13 +239,16 @@
             del loro markup, non riproducibili in modo affidabile qui. L'iframe resta bloccato (sfocato,
             non cliccabile) finche' non si spunta il consenso qui sotto - vedi script.js.
 
-            Resta da impostare, nel modulo su Brevo:
-            1. "Pagina di reindirizzamento dopo l'invio" (subito dopo il submit, PRIMA che l'utente
-               clicchi il link nell'email - con la doppia conferma l'iscrizione non e' ancora attiva):
-               https://renatovaligi.com/controlla-email.html
-            2. Nel template email di doppia conferma, l'URL di reindirizzamento per DOPO il click sul
-               link di conferma (quando l'iscrizione diventa davvero attiva):
-               https://renatovaligi.com/benvenuto.html
+            Collegato a Brevo (fatto il 30 novembre 2026):
+            1. "Pagina di reindirizzamento dopo l'invio" del modulo:
+               https://renatovaligi.com/controlla-email.html (subito dopo il submit, PRIMA che
+               l'utente clicchi il link nell'email: l'iscrizione non e' ancora attiva).
+            2. Reindirizzamento dopo il click sul link di conferma, nel template di doppia
+               conferma: https://renatovaligi.com/benvenuto.html
+            3. Integrazione "RSS campaign" di Brevo sul feed https://renatovaligi.com/rss.xml:
+               controlla il feed tutti i giorni alle 08:30 e, se trova un articolo nuovo, crea
+               e invia da sola l'email alla lista "Contatti Blog". Il feed va rigenerato a ogni
+               nuovo articolo, altrimenti la newsletter non parte.
             Nessuna delle due pagine e' collegata da un menu del sito: ci si arriva solo passando dal
             form. Lo stesso iframe va mantenuto identico negli altri due punti del sito (il popup piu'
             in basso in questa pagina, e il popup in progetti.html).
