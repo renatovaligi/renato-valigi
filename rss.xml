@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Renato Valigi - Appunti di comunicazione e sport</title>
+    <link>https://renatovaligi.com/blog.html</link>
+    <description>Articoli su comunicazione, marketing digitale e sport, scritti da Renato Valigi.</description>
+    <language>it-IT</language>
+    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0100</lastBuildDate>
+    <atom:link href="https://renatovaligi.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Email marketing per una società sportiva: da dove partire</title>
+      <link>https://renatovaligi.com/blog/email-marketing-societa-sportiva.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/email-marketing-societa-sportiva.html</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0100</pubDate>
+      <description>Perché una società sportiva dovrebbe costruire una lista email propria, quali messaggi inviare, come evitare lo spam e quali numeri controllare. Guida pratica.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Prompt engineering per chi comunica: scrivi meglio all'AI</title>
+      <link>https://renatovaligi.com/blog/prompt-engineering-comunicazione.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/prompt-engineering-comunicazione.html</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0100</pubDate>
+      <description>Come impostare un prompt, tre schemi semplici (R.I.S.E.N., R.O.S.E.S. e meta prompt) e un esempio pratico per una società sportiva. Un articolo di Renato Valigi.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Dal matchday a ogni giorno: il fan engagement nel basket</title>
+      <link>https://renatovaligi.com/blog/fan-engagement-basket.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/fan-engagement-basket.html</guid>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0100</pubDate>
+      <description>Cosa significa fan engagement per una società di basket, perché vale anche per le realtà più piccole e cinque azioni da cui partire già questa settimana. Un articolo di Renato Valigi.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Just Do It e Barilla: la coerenza vale più dello slogan</title>
+      <link>https://renatovaligi.com/blog/just-do-it-barilla.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/just-do-it-barilla.html</guid>
+      <pubDate>Sat, 17 Oct 2026 09:00:00 +0100</pubDate>
+      <description>Nike e Barilla mostrano che uno slogan è una promessa pubblica. Due casi studio dal Master in Growth Marketing e una checklist da usare prima di pubblicare qualsiasi testo.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Mourinho e Pozzecco: due estremi della comunicazione sportiva</title>
+      <link>https://renatovaligi.com/blog/mourinho-pozzecco.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/mourinho-pozzecco.html</guid>
+      <pubDate>Tue, 01 Sep 2026 09:00:00 +0100</pubDate>
+      <description>José Mourinho e Gianmarco Pozzecco, due allenatori agli estremi opposti della comunicazione sportiva. Un articolo di Renato Valigi.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Jakarta e i tuoi vestiti: il prezzo nascosto del fast fashion</title>
+      <link>https://renatovaligi.com/blog/jakarta-fast-fashion.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/jakarta-fast-fashion.html</guid>
+      <pubDate>Sat, 01 Aug 2026 09:00:00 +0100</pubDate>
+      <description>Ho visto con i miei occhi cosa c'è dietro la maglietta da cinque euro, tra le baraccopoli di Jakarta e il fiume Citarum. Un articolo di Renato Valigi.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+    <item>
+      <title>Vincere o sbagliare: cosa conta davvero nel settore giovanile</title>
+      <link>https://renatovaligi.com/blog/vincere-o-sbagliare.html</link>
+      <guid isPermaLink="true">https://renatovaligi.com/blog/vincere-o-sbagliare.html</guid>
+      <pubDate>Thu, 01 May 2025 09:00:00 +0100</pubDate>
+      <description>In meno di 1200 posti al mondo per chi sogna di vivere di basket ad alto livello, perché trattiamo ogni sconfitta di un tredicenne come un fallimento? Un articolo di Renato Valigi.</description>
+      <enclosure url="https://renatovaligi.com/assets/img/og-renato-valigi.jpg" type="image/jpeg" length="0"/>
+    </item>
+  </channel>
+</rss>
