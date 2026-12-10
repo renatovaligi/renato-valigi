@@ -40,8 +40,8 @@
   var DAY = 86400000;
   var RENEW_DENIED = 183 * DAY;   // dopo un rifiuto non richiedo prima di 6 mesi
   var RENEW_GRANTED = 365 * DAY;  // dopo un'accettazione richiedo dopo 12 mesi
-  var PRIVACY_URL = "/privacy.html#cookie";
-  var banner = null;
+  /* Il testo del banner, il link all'informativa e i pulsanti stanno
+     nell'HTML di ogni pagina, non qui. */
   var gaLoaded = false;
 
   /* ----- Scelta salvata ------------------------------------ */
@@ -149,9 +149,14 @@
   }
 
   /* ----- Banner -------------------------------------------- */
+  /* Il markup del banner e' scritto nell'HTML di ogni pagina: qui si decide
+     solo se mostrarlo, togliendo o rimettendo .consent-pending su <html>.
+     Lo script inline in <head> lo mostra gia' al primo disegno quando non
+     c'e' nessuna scelta salvata. */
+  var PENDING = "consent-pending";
+
   function closeBanner() {
-    if (banner && banner.parentNode) { banner.parentNode.removeChild(banner); }
-    banner = null;
+    doc.documentElement.classList.remove(PENDING);
   }
 
   function decide(value) {
@@ -163,26 +168,15 @@
   }
 
   function showBanner() {
-    if (banner) return;
-    banner = doc.createElement("div");
-    banner.className = "consent-banner";
-    banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", "Preferenze cookie");
-    banner.innerHTML =
-      '<p class="consent-banner__title">Cookie e statistiche</p>' +
-      '<p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ' +
-      "ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. " +
-      'Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. ' +
-      '<a href="' + PRIVACY_URL + '">Informativa</a></p>' +
-      '<div class="consent-banner__actions">' +
-      '<button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>' +
-      '<button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>' +
-      "</div>";
-    doc.body.appendChild(banner);
-    banner.querySelectorAll("[data-consent]").forEach(function (btn) {
-      btn.addEventListener("click", function () { decide(btn.getAttribute("data-consent")); });
-    });
+    doc.documentElement.classList.add(PENDING);
   }
+
+  /* I pulsanti stanno nell'HTML fin dall'inizio: ascolto sul documento, cosi'
+     funzionano appena questo file viene eseguito, senza doverli ricollegare. */
+  doc.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-consent]") : null;
+    if (btn) { decide(btn.getAttribute("data-consent")); }
+  });
 
   /* ----- Link "Gestisci cookie" nel footer ----------------- */
   function addFooterLink() {
@@ -274,14 +268,25 @@
   }
 
   /* ----- Avvio --------------------------------------------- */
-  function init() {
-    addFooterLink();
-    initEvents();
+  /* Il banner lo mostra gia' lo script inline in <head>, al primo disegno
+     della pagina: chiedere il consenso dopo che il visitatore ha iniziato a
+     leggere non e' chiedere il consenso prima. Questo file arriva subito dopo
+     e conferma o corregge quella decisione, perche' solo qui si conosce la
+     versione dell'informativa e la scadenza della scelta. */
+  function avvioConsenso() {
     var choice = readChoice();
     if (choice === "granted") { loadGA(); }
     else if (choice === "denied") { stopGA(); }
     else { showBanner(); }
   }
 
-  if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", init); } else { init(); }
+  /* Il resto (link nel footer, eventi) ha bisogno della pagina completa. */
+  function avvioInterfaccia() {
+    addFooterLink();
+    initEvents();
+  }
+
+  avvioConsenso();
+
+  if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", avvioInterfaccia); } else { avvioInterfaccia(); }
 })();

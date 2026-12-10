@@ -23,12 +23,24 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210b">
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
+  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
   <link rel="canonical" href="https://renatovaligi.com/note-legali.html">
 </head>
 <body>
+  <!-- Banner cookie scritto nell'HTML: cosi' e' gia' li' al primo disegno della
+       pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
+       <head> non trova la scelta mancante e aggiunge .consent-pending. -->
+  <div class="consent-banner" role="region" aria-label="Preferenze cookie">
+    <p class="consent-banner__title">Cookie e statistiche</p>
+    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Salta al contenuto</a>
 
   <header class="site-header">
@@ -57,7 +69,7 @@
           <header class="article__header">
             <p class="section-label">Informazioni</p>
             <h1>Note legali</h1>
-            <p class="article__meta">Ultimo aggiornamento: 7 novembre 2026</p>
+            <p class="article__meta">Ultimo aggiornamento: 10 dicembre 2026</p>
           </header>
 
           <div class="article__body">
@@ -66,6 +78,11 @@
               Il sito renatovaligi.com è gestito da Renato Valigi, Perugia (Italia). Si occupa di comunicazione
               digitale, growth marketing e comunicazione sportiva. Per qualsiasi richiesta puoi usare il form
               nella pagina <a href="contatti.html">Contatti</a>.
+            </p>
+            <p>
+              <strong>Questo sito non vende nulla.</strong> È un sito informativo e di presentazione: non
+              ospita un negozio online, non espone prezzi e non raccoglie ordini o pagamenti. Non vi si
+              svolge quindi alcuna attività di commercio elettronico verso i consumatori.
             </p>
             <!--
               DATI DA COMPLETARE PRIMA DI PUBBLICARE (se applicabili, vanno inseriti qui come elenco):
@@ -98,8 +115,11 @@
             <p>
               TagUp è un progetto di Renato Valigi, presentato nella pagina <a href="prodotti.html">I miei prodotti</a>.
               Il sito <a href="https://tagup.it" target="_blank" rel="noopener">tagup.it</a> è un sito distinto da questo, con
-              proprie informative e condizioni, e le informazioni sul prodotto che trovi qui sono indicative:
-              la dicitura "A breve" indica che il servizio non è ancora disponibile.
+              proprie informative e condizioni, e le informazioni sul prodotto che trovi qui sono indicative.
+              <strong>TagUp è in fase di sviluppo e non è ancora disponibile</strong>: la dicitura "A breve"
+              indica esattamente questo. Non è in vendita, non ha un prezzo pubblicato e da qui non è possibile
+              acquistarlo o prenotarlo. Quello che leggi sul suo conto descrive un progetto in corso e può
+              cambiare: non costituisce un'offerta al pubblico né una promessa su funzioni, tempi o condizioni.
             </p>
 
             <h2>Diritti su testi e immagini</h2>
@@ -177,6 +197,6 @@
 
   <script src="assets/js/script.js?v=20261130"></script>
   <script src="assets/js/motion.js?v=20261130" defer></script>
-  <script src="assets/js/analytics.js?v=20261210" defer></script>
+  <script src="assets/js/analytics.js?v=20261210b" defer></script>
 </body>
 </html>

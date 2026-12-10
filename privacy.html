@@ -22,12 +22,24 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210b">
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
+  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
   <link rel="canonical" href="https://renatovaligi.com/privacy.html">
 </head>
 <body>
+  <!-- Banner cookie scritto nell'HTML: cosi' e' gia' li' al primo disegno della
+       pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
+       <head> non trova la scelta mancante e aggiunge .consent-pending. -->
+  <div class="consent-banner" role="region" aria-label="Preferenze cookie">
+    <p class="consent-banner__title">Cookie e statistiche</p>
+    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Salta al contenuto</a>
 
   <header class="site-header">
@@ -138,10 +150,14 @@
             <h3>Dati tecnici di navigazione</h3>
             <p>
               Per mostrarti le pagine, il server che ospita il sito riceve necessariamente alcune
-              informazioni tecniche, come l'indirizzo IP, la data e l'ora della richiesta e il tipo di
-              browser. Non le uso per identificarti. Sono trattate dal fornitore di hosting indicato al punto
-              4 per erogare il servizio e garantirne la sicurezza (legittimo interesse, art. 6, par. 1,
-              lett. f, GDPR).
+              informazioni tecniche: l'indirizzo IP del tuo collegamento, la data e l'ora della richiesta,
+              la pagina o il file richiesti, il tipo e la versione di browser e sistema operativo e, se ci
+              sei arrivato da un link, il sito di provenienza. È il funzionamento normale del web: senza
+              l'indirizzo IP il server non saprebbe a chi rispondere. Questo avviene prima di qualunque
+              banner e non dipende dalla tua scelta sui cookie, perché non è tracciamento ma consegna della
+              pagina. Io non ho accesso a questi registri e non li uso per identificarti. Sono trattati dal
+              fornitore di hosting indicato al punto 4 per erogare il servizio e garantirne la sicurezza
+              (legittimo interesse, art. 6, par. 1, lett. f, GDPR); al punto 4 trovi che cosa ne fa.
             </p>
 
             <h3>Minori</h3>
@@ -164,10 +180,34 @@
             </p>
             <p>
               <strong>GitHub Pages</strong> (GitHub, Inc., gruppo Microsoft, Stati Uniti) è l'hosting del
-              sito, raggiungibile anche dal dominio personale collegato. Riceve l'indirizzo IP e i dati
-              tecnici di chi visita le pagine. Il trasferimento verso gli Stati Uniti avviene con le garanzie
-              previste dal GDPR (EU-US Data Privacy Framework e Clausole Contrattuali Standard). Informativa:
-              <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+              sito, raggiungibile anche dal dominio personale collegato. È il fornitore che riceve per primo
+              i tuoi dati, quindi vale la pena spiegare nel dettaglio che cosa succede.
+            </p>
+            <p>
+              Ogni volta che apri una pagina, il tuo browser chiede il file ai server di GitHub. GitHub
+              dichiara espressamente che, alla visita di un sito pubblicato con GitHub Pages, l'indirizzo IP
+              del visitatore viene registrato e conservato per finalità di sicurezza, che tu abbia o meno un
+              account GitHub. Insieme all'indirizzo IP i server registrano i dati tecnici che accompagnano
+              ogni richiesta web: data e ora, file richiesto, tipo di browser e di dispositivo, sistema
+              operativo ed eventuale sito di provenienza. GitHub dichiara inoltre di ricavare dall'indirizzo
+              IP la zona geografica approssimativa.
+            </p>
+            <p>
+              Tre precisazioni che mi sembrano dovute. La prima: <strong>io questi registri non li vedo</strong>.
+              GitHub Pages non mette a disposizione di chi pubblica i log del server, quindi non posso
+              consultarli, scaricarli né incrociarli con altri dati. La seconda: questa raccolta avviene prima
+              del banner dei cookie e non si può rifiutare navigando il sito, perché senza quei dati il server
+              non potrebbe consegnarti la pagina; se non vuoi che accada, l'unico modo è non visitare il sito.
+              La terza: GitHub non pubblica un termine preciso di conservazione per i log di accesso a GitHub
+              Pages, quindi non te ne indico uno che non sarei in grado di garantire; le regole che applica
+              sono quelle della sua informativa, linkata qui sotto.
+            </p>
+            <p>
+              Il trasferimento verso gli Stati Uniti avviene con le garanzie previste dal GDPR (EU-US Data
+              Privacy Framework e Clausole Contrattuali Standard). Informative:
+              <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>
+              e
+              <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentazione di GitHub Pages</a>.
             </p>
             <p>
               <strong>EmailJS</strong> (EmailJS Pte. Ltd., Singapore, con infrastruttura negli Stati Uniti)
@@ -204,9 +244,13 @@
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
             </p>
             <p>
-              <strong>Caratteri tipografici e librerie.</strong> I font e lo script del modulo contatti sono
-              ospitati su questo stesso sito: non vengono richiamati da servizi esterni e non comportano alcun
-              invio del tuo indirizzo IP a terzi.
+              <strong>Caratteri tipografici e librerie.</strong> Qui la regola che seguo è una sola e non
+              ammette eccezioni: <strong>tutto quello che serve a disegnare le pagine è ospitato su questo
+              sito</strong>. I font, i fogli di stile, gli script e le icone stanno sul dominio di
+              renatovaligi.com, non vengono richiamati da Google Fonts né da altre reti di distribuzione di
+              terzi, e quindi aprire una pagina non manda il tuo indirizzo IP a nessuno oltre all'hosting
+              indicato sopra. Se un domani servisse un componente nuovo, verrà scaricato e messo sul sito
+              prima di essere usato.
             </p>
             <p>
               <strong>Link esterni.</strong> Il sito non incorpora plugin social, video o mappe di terzi. Se
@@ -358,6 +402,6 @@
 
   <script src="assets/js/script.js?v=20261130"></script>
   <script src="assets/js/motion.js?v=20261130" defer></script>
-  <script src="assets/js/analytics.js?v=20261210" defer></script>
+  <script src="assets/js/analytics.js?v=20261210b" defer></script>
 </body>
 </html>

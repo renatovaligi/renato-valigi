@@ -29,15 +29,27 @@
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stile personalizzato compilato da Sass -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/","image":"https://renatovaligi.com/assets/img/og-renato-valigi.jpg","jobTitle":"Digital & Sports Communication Strategist","address":{"@type":"PostalAddress","addressLocality":"Perugia","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/renatovaligi/","https://github.com/renatovaligi","https://www.instagram.com/valijao_meravigliao/"]}
   </script>
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
+  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
   <link rel="canonical" href="https://renatovaligi.com/">
 </head>
 <body>
+  <!-- Banner cookie scritto nell'HTML: cosi' e' gia' li' al primo disegno della
+       pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
+       <head> non trova la scelta mancante e aggiunge .consent-pending. -->
+  <div class="consent-banner" role="region" aria-label="Preferenze cookie">
+    <p class="consent-banner__title">Cookie e statistiche</p>
+    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Salta al contenuto</a>
 
   <header class="site-header">
@@ -308,6 +320,6 @@
 
   <script src="assets/js/script.js?v=20261130"></script>
   <script src="assets/js/motion.js?v=20261130" defer></script>
-  <script src="assets/js/analytics.js?v=20261210" defer></script>
+  <script src="assets/js/analytics.js?v=20261210b" defer></script>
 </body>
 </html>

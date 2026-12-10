@@ -22,9 +22,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261210b">
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
+  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
   <link rel="canonical" href="https://renatovaligi.com/blog/mourinho-pozzecco.html">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","headline":"Mourinho e Pozzecco: due estremi della comunicazione sportiva","description":"José Mourinho e Gianmarco Pozzecco, due allenatori agli estremi opposti della comunicazione sportiva. Un articolo di Renato Valigi.","datePublished":"2026-09","inLanguage":"it-IT","image":"https://renatovaligi.com/assets/img/og-renato-valigi.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://renatovaligi.com/blog/mourinho-pozzecco.html"},"author":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"},"publisher":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"}}
@@ -34,6 +35,17 @@
   </script>
 </head>
 <body>
+  <!-- Banner cookie scritto nell'HTML: cosi' e' gia' li' al primo disegno della
+       pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
+       <head> non trova la scelta mancante e aggiunge .consent-pending. -->
+  <div class="consent-banner" role="region" aria-label="Preferenze cookie">
+    <p class="consent-banner__title">Cookie e statistiche</p>
+    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Salta al contenuto</a>
 
   <header class="site-header">
@@ -238,6 +250,6 @@
 
   <script src="../assets/js/script.js?v=20261130"></script>
   <script src="../assets/js/motion.js?v=20261130" defer></script>
-  <script src="../assets/js/analytics.js?v=20261210" defer></script>
+  <script src="../assets/js/analytics.js?v=20261210b" defer></script>
 </body>
 </html>

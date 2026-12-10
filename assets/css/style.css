@@ -716,6 +716,19 @@ dialog.case-dialog::backdrop { background: rgba(5, 6, 8, 0.82); backdrop-filter:
 .case-dialog__close:focus-visible, .newsletter-modal__close:focus-visible { outline-offset: -5px; }
 
 /* ---------- 7. PRODOTTI ---------- */
+/* Avviso sullo stato dei prodotti: nessuna vendita attiva */
+.product-notice {
+  margin: 2.5rem 0 0;
+  max-width: 62ch;
+  padding: 1rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.025);
+  border-left: 3px solid var(--accent);
+}
+.product-notice strong { color: var(--text); }
+
 .products { display: grid; gap: 1.5rem; margin-top: 3.5rem; grid-template-columns: 1fr; }
 .product-card {
   position: relative;
@@ -1080,6 +1093,14 @@ textarea.form-control { min-height: 170px; resize: vertical; }
 .footer-copy { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
 @media (min-width: 1100px) { .footer-copy { margin-left: auto; } }
 
+/* Il banner sta nell'HTML di ogni pagina, nascosto. Lo script inline in <head>
+   aggiunge .consent-pending quando non c'e' ancora una scelta salvata, cosi' il
+   banner compare al primo disegno senza aspettare il download di analytics.js.
+   Senza JavaScript non compare, ed e' giusto: senza JavaScript nemmeno
+   Google Analytics viene caricato, quindi non c'e' niente da consentire. */
+.consent-banner { display: none; }
+.consent-pending .consent-banner { display: block; }
+
 .consent-banner {
   position: fixed;
   left: 1rem;
@@ -1095,7 +1116,8 @@ textarea.form-control { min-height: 170px; resize: vertical; }
   border: 1px solid var(--line-2);
   border-top: 3px solid var(--accent);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  animation: pop-in 0.5s var(--ease) both;
+  /* Comparsa rapida: il banner deve esserci subito, non entrare in scena */
+  animation: pop-in 0.18s var(--ease) both;
 }
 @media (min-width: 640px) { .consent-banner { left: 1.5rem; right: auto; bottom: 1.5rem; } }
 .consent-banner__title { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
