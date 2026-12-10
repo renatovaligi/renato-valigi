@@ -6,6 +6,13 @@
      "Accetta". Prima di quel momento non parte nessuna richiesta a Google
      e non viene installato nessun cookie (blocco preventivo).
    - La scelta si cambia in ogni momento dal link "Gestisci cookie" nel footer.
+   - Ogni accettazione viene annotata nel registro dei consensi (un Foglio
+     Google privato): data e ora, un codice casuale, la versione
+     dell'informativa e la pagina. Nessun IP, nessun dato identificativo.
+     I rifiuti non vengono annotati: non c'e' niente da dimostrare quando
+     non viene installato nulla.
+   - Se cambia la versione dell'informativa, i consensi raccolti con la
+     versione precedente decadono e il banner ricompare.
    - Se GA_MEASUREMENT_ID e' ancora quello di esempio, questo file non fa
      nulla: niente banner, niente tracciamento.
 
@@ -18,6 +25,15 @@
   var GA_MEASUREMENT_ID = "G-MRQT8MXG85";
 
   if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || /^G-X+$/.test(GA_MEASUREMENT_ID)) { return; }
+
+  /* Versione dell'informativa. Cambiala ogni volta che modifichi la sezione
+     cookie di privacy.html: i consensi vecchi decadono e il banner ritorna. */
+  var INFORMATIVA_VERSIONE = "2026-12-10";
+
+  /* Registro dei consensi: applicazione web Apps Script che accoda una riga
+     al Foglio "Registro consensi cookie - renatovaligi.com".
+     Se la lasci vuota, il registro viene semplicemente saltato. */
+  var REGISTRO_URL = "https://script.google.com/macros/s/AKfycbxWPAfg9oHKWnBRKM2LAaMOVDeDMQdYajsbWAjc9uLG0HBrU76YwvgZyfTOcbmEwSH1Dg/exec";
 
   var doc = document;
   var STORAGE_KEY = "consent-analytics";
@@ -34,16 +50,51 @@
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var data = JSON.parse(raw);
+      if (data.versione !== INFORMATIVA_VERSIONE) return null;
       var maxAge = data.value === "granted" ? RENEW_GRANTED : RENEW_DENIED;
       if (!data.time || Date.now() - data.time > maxAge) return null;
       return data.value;
     } catch (e) { return null; }
   }
 
-  function saveChoice(value) {
+  function saveChoice(value, id) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ value: value, time: Date.now() }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        value: value,
+        time: Date.now(),
+        versione: INFORMATIVA_VERSIONE,
+        id: id || ""
+      }));
     } catch (e) { /* storage non disponibile: la scelta vale solo per questa pagina */ }
+  }
+
+  /* ----- Registro dei consensi ----------------------------- */
+  function nuovoId() {
+    try {
+      if (window.crypto && window.crypto.randomUUID) { return window.crypto.randomUUID(); }
+      if (window.crypto && window.crypto.getRandomValues) {
+        var a = new Uint8Array(16);
+        window.crypto.getRandomValues(a);
+        return Array.prototype.map.call(a, function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+      }
+    } catch (e) { /* niente crypto: ripiego sotto */ }
+    return String(Date.now()) + "-" + Math.random().toString(16).slice(2, 10);
+  }
+
+  function registra(id) {
+    if (!REGISTRO_URL) return;
+    var corpo = JSON.stringify({
+      id: id,
+      versione: INFORMATIVA_VERSIONE,
+      pagina: window.location.pathname
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(REGISTRO_URL, new Blob([corpo], { type: "text/plain;charset=UTF-8" }));
+        return;
+      }
+      fetch(REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: corpo });
+    } catch (e) { /* il registro non deve mai bloccare la navigazione */ }
   }
 
   /* ----- Google Analytics ---------------------------------- */
@@ -104,8 +155,9 @@
   }
 
   function decide(value) {
-    saveChoice(value);
-    if (value === "granted") { loadGA(); } else { stopGA(); }
+    var id = value === "granted" ? nuovoId() : "";
+    saveChoice(value, id);
+    if (value === "granted") { loadGA(); registra(id); } else { stopGA(); }
     closeBanner();
     doc.dispatchEvent(new CustomEvent("consent:decided", { detail: { value: value } }));
   }
