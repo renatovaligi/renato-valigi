@@ -17,7 +17,7 @@
 (function () {
   "use strict";
 
-  var VERSIONE = "2026-12-17";
+  var VERSIONE = "2026-12-20";
   var CHIAVE = "consent-analytics";
   var GIORNO = 86400000;
   var DURATA_RIFIUTO = 183 * GIORNO;   // dopo un rifiuto non richiedo prima di 6 mesi
