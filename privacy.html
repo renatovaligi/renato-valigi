@@ -22,10 +22,20 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261210b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217">
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
-  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
+  <!-- Consenso predefinito: tutto negato finche' il visitatore non sceglie -->
+  <script src="/assets/js/consenso.js?v=20261217"></script>
+  <!-- Google Tag Manager: viene caricato solo dopo un consenso -->
+  <script>window.rvCaricaGTM=function(){if(window.rvGTM)return;window.rvGTM=true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PH4PGT5S');};
+  var c=window.rvConsenso&&window.rvConsenso.scelta;if(c&&(c.analytics||c.marketing))window.rvCaricaGTM();</script>
+  <!-- End Google Tag Manager -->
   <link rel="canonical" href="https://renatovaligi.com/privacy.html">
 </head>
 <body>
@@ -33,10 +43,16 @@
        pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
        <head> non trova la scelta mancante e aggiunge .consent-pending. -->
   <div class="consent-banner" role="region" aria-label="Preferenze cookie">
-    <p class="consent-banner__title">Cookie e statistiche</p>
-    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <p class="consent-banner__title">Cookie, statistiche e marketing</p>
+    <p class="consent-banner__text">Con il tuo consenso questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli e, come scelta separata, gli strumenti di Google Ads e di Meta per misurare i risultati delle campagne pubblicitarie. Se rifiuti non viene installato nessun cookie e non parte nessuna richiesta verso questi servizi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__prefs" hidden>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="analytics"><span><strong>Statistiche</strong> Google Analytics 4: visite e letture in forma aggregata.</span></label>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="marketing"><span><strong>Marketing</strong> Google Ads e Pixel di Meta: misurazione delle campagne pubblicitarie.</span></label>
+      <button type="button" class="consent-banner__btn consent-banner__btn--save" data-consent="custom">Salva la scelta</button>
+    </div>
     <div class="consent-banner__actions">
       <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent-prefs aria-expanded="false">Scegli</button>
       <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
     </div>
   </div>
@@ -68,7 +84,7 @@
           <header class="article__header">
             <p class="section-label">Informativa</p>
             <h1>Privacy e cookie</h1>
-            <p class="article__meta">Ultimo aggiornamento: 10 dicembre 2026</p>
+            <p class="article__meta">Ultimo aggiornamento: 17 dicembre 2026</p>
           </header>
 
           <div class="article__body">
@@ -135,16 +151,31 @@
 
             <h3 id="statistiche">Statistiche di navigazione (solo con il tuo consenso)</h3>
             <p>
-              Se premi "Accetta" nel banner, uso Google Analytics 4 per capire in forma aggregata quali pagine
+              Se accetti le statistiche nel banner, uso Google Analytics 4 per capire in forma aggregata quali pagine
               e quali articoli vengono visitati, da quali canali arrivano le visite e fino a che punto viene
               letto un articolo (25%, 50%, 75% e 100% del testo). Registro anche i clic sui pulsanti
               principali, l'apertura dei casi studio, l'uso dei filtri e l'avvenuto invio del modulo contatti,
               senza mai registrare ciò che scrivi nel messaggio. <strong>Base giuridica:</strong> il tuo
-              consenso (art. 6, par. 1, lett. a, GDPR e art. 122 del Codice privacy). Non faccio profilazione
-              e non uso questi dati per la pubblicità: i segnali Google e la personalizzazione degli annunci
-              sono disattivati. Se rifiuti o non scegli, Google Analytics non viene caricato e non parte
-              nessuna richiesta verso Google. <strong>Conservazione:</strong> i dati statistici vengono
+              consenso (art. 6, par. 1, lett. a, GDPR e art. 122 del Codice privacy). Non uso i dati
+              statistici per la pubblicità: in Google Analytics i segnali Google e la personalizzazione degli
+              annunci sono disattivati. Se rifiuti o non scegli, Google Analytics non viene caricato e non
+              parte nessuna richiesta verso Google. <strong>Conservazione:</strong> i dati statistici vengono
               eliminati automaticamente dopo 14 mesi.
+            </p>
+
+            <h3 id="marketing">Misurazione delle campagne pubblicitarie (solo con il tuo consenso)</h3>
+            <p>
+              Il consenso al marketing è una scelta separata da quella sulle statistiche e puoi darne uno
+              senza l'altro. Se lo accetti, il sito attiva tre strumenti. Il Conversion Linker di Google
+              conserva in un cookie l'identificativo del clic quando arrivi da un annuncio Google. Il tag di
+              conversione di Google Ads comunica a Google l'avvenuto invio del modulo contatti, senza
+              trasmettere ciò che scrivi. Il Pixel di Meta comunica a Meta la visita alle pagine del sito.
+              Servono a capire se un'eventuale campagna pubblicitaria su Google, Facebook o Instagram porta
+              visite e contatti, e Google e Meta possono usare queste informazioni anche per i propri
+              sistemi pubblicitari, compresa la personalizzazione degli annunci che ti mostrano.
+              <strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a, GDPR e art. 122 del
+              Codice privacy). Se rifiuti o non scegli, nessuno di questi strumenti viene caricato e non
+              parte nessuna richiesta verso Google o Meta.
             </p>
 
             <h3>Dati tecnici di navigazione</h3>
@@ -225,8 +256,14 @@
               <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">brevo.com/legal/privacypolicy</a>.
             </p>
             <p>
+              <strong>Google Tag Manager</strong> (Google Ireland Limited, Dublino) è lo strumento con cui il
+              sito attiva i servizi descritti qui sotto, ciascuno solo con il consenso della propria
+              finalità. Non installa cookie propri e viene caricato soltanto dopo che hai dato almeno un
+              consenso nel banner.
+            </p>
+            <p>
               <strong>Google Analytics 4</strong> (Google Ireland Limited, Dublino) è caricato solo dopo il
-              tuo consenso. Google Analytics 4 non registra né conserva gli indirizzi IP completi. I dati
+              tuo consenso alle statistiche. Google Analytics 4 non registra né conserva gli indirizzi IP completi. I dati
               possono essere trattati anche da Google LLC negli Stati Uniti, con le garanzie previste dal
               GDPR (EU-US Data Privacy Framework e Clausole Contrattuali Standard). Informativa:
               <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
@@ -234,9 +271,24 @@
               <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">componente aggiuntivo del browser per la disattivazione di Google Analytics</a>.
             </p>
             <p>
+              <strong>Google Ads</strong> (Google Ireland Limited, Dublino) riceve, solo dopo il tuo consenso
+              al marketing, l'identificativo del clic sull'annuncio e la segnalazione dell'invio del modulo
+              contatti. I dati possono essere trattati anche da Google LLC negli Stati Uniti, con le garanzie
+              previste dal GDPR (EU-US Data Privacy Framework e Clausole Contrattuali Standard). Informativa:
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
+            </p>
+            <p>
+              <strong>Pixel di Meta</strong> (Meta Platforms Ireland Limited, Dublino) riceve, solo dopo il
+              tuo consenso al marketing, la visita alle pagine insieme a dati tecnici come indirizzo IP e
+              tipo di browser. I dati possono essere trattati anche da Meta Platforms Inc. negli Stati Uniti,
+              con le garanzie previste dal GDPR (EU-US Data Privacy Framework e Clausole Contrattuali
+              Standard). Informativa:
+              <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.
+            </p>
+            <p>
               <strong>Google Workspace</strong> (Google Ireland Limited, Dublino) ospita il registro dei
               consensi descritto al punto 5: è un Foglio Google privato, alimentato da uno script che
-              riceve la riga solo quando premi "Accetta". Come accade per qualunque richiesta sul web,
+              riceve la riga solo quando dai un consenso. Come accade per qualunque richiesta sul web,
               nel momento del contatto Google vede l'indirizzo IP di chi invia, ma l'indirizzo non viene
               scritto nel registro né conservato da me. I dati possono essere trattati anche da Google LLC
               negli Stati Uniti, con le garanzie previste dal GDPR (EU-US Data Privacy Framework e Clausole
@@ -262,33 +314,39 @@
 
             <h2 id="cookie">5. Cookie e strumenti simili</h2>
             <p>
-              Il sito non usa cookie di profilazione né cookie pubblicitari. Non installa cookie tecnici
-              propri. Gli unici cookie sono quelli di Google Analytics, e solo se premi "Accetta" nel banner:
+              Il sito non installa cookie tecnici propri e non installa nessun cookie senza il tuo consenso.
+              Il banner ti fa scegliere separatamente tra statistiche e marketing: "Accetta" le attiva
+              entrambe, "Rifiuta" nessuna, "Scegli" ti lascia decidere una per una. I cookie sono questi:
             </p>
             <div class="table-wrap">
               <table class="cookie-table">
                 <thead>
-                  <tr><th scope="col">Nome</th><th scope="col">Fornitore</th><th scope="col">Scopo</th><th scope="col">Durata</th></tr>
+                  <tr><th scope="col">Nome</th><th scope="col">Fornitore</th><th scope="col">Finalità</th><th scope="col">Scopo</th><th scope="col">Durata</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><code>_ga</code></td><td>Google</td><td>Riconosce lo stesso browser tra una visita e l'altra con un codice casuale, per le statistiche</td><td>13 mesi</td></tr>
-                  <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google</td><td>Mantiene lo stato della sessione di navigazione</td><td>13 mesi</td></tr>
+                  <tr><td><code>_ga</code></td><td>Google</td><td>Statistiche</td><td>Riconosce lo stesso browser tra una visita e l'altra con un codice casuale, per le statistiche</td><td>13 mesi</td></tr>
+                  <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google</td><td>Statistiche</td><td>Mantiene lo stato della sessione di navigazione</td><td>13 mesi</td></tr>
+                  <tr><td><code>_gcl_au</code></td><td>Google</td><td>Marketing</td><td>Collega la visita alle conversioni delle campagne Google Ads</td><td>90 giorni</td></tr>
+                  <tr><td><code>_gcl_aw</code></td><td>Google</td><td>Marketing</td><td>Conserva l'identificativo del clic quando arrivi da un annuncio Google</td><td>90 giorni</td></tr>
+                  <tr><td><code>_fbp</code></td><td>Meta</td><td>Marketing</td><td>Riconosce lo stesso browser tra una visita e l'altra per la misurazione delle campagne Meta</td><td>90 giorni</td></tr>
+                  <tr><td><code>_fbc</code></td><td>Meta</td><td>Marketing</td><td>Conserva l'identificativo del clic quando arrivi da un annuncio Facebook o Instagram</td><td>90 giorni</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
               Il sito usa inoltre la memoria locale del browser (localStorage) per due scopi tecnici:
               ricordare la tua scelta sul banner dei cookie (6 mesi dopo un rifiuto, 12 dopo
-              un'accettazione) e il fatto di aver chiuso il popup della newsletter. Se modifico questa
+              un consenso) e il fatto di aver chiuso il popup della newsletter. Se modifico questa
               informativa, i consensi raccolti con la versione precedente decadono e il banner ti chiede
               di nuovo la tua scelta.
             </p>
             <p>
-              <strong>Registro dei consensi.</strong> Quando premi "Accetta", il sito annota la tua
-              accettazione in un registro, come l'articolo 7 del GDPR mi chiede di poter dimostrare.
+              <strong>Registro dei consensi.</strong> Quando dai un consenso, il sito annota la tua
+              scelta in un registro, come l'articolo 7 del GDPR mi chiede di poter dimostrare.
               Il registro è un Foglio Google privato, accessibile solo a me, e la riga contiene
               esclusivamente la data e l'ora, un codice casuale generato in quel momento, la versione
-              di questa informativa e l'indirizzo della pagina in cui hai cliccato. Non contiene il tuo
+              di questa informativa, l'indirizzo della pagina in cui hai cliccato e le finalità accettate
+              (statistiche, marketing o entrambe). Non contiene il tuo
               indirizzo IP, il tuo nome, la tua email né il tipo di browser, quindi non consente di
               risalire a te. I rifiuti non vengono annotati: se rifiuti non viene inviato niente a
               nessuno, perché non c'è nulla da dimostrare.
@@ -300,8 +358,8 @@
             </p>
             <p>
               <strong>Come cambiare idea.</strong> Puoi dare o ritirare il consenso quando vuoi dal link
-              "Gestisci cookie" in fondo a ogni pagina. Se lo ritiri, i cookie di Google Analytics vengono
-              rimossi. Puoi anche cancellarli dalle impostazioni del browser. Rifiutare non limita in alcun
+              "Gestisci cookie" in fondo a ogni pagina. Se lo ritiri, i cookie della finalità
+              a cui hai rinunciato vengono rimossi. Puoi anche cancellarli dalle impostazioni del browser. Rifiutare non limita in alcun
               modo l'uso del sito.
             </p>
 
@@ -310,6 +368,7 @@
               <li>Messaggi del modulo contatti: al massimo 24 mesi dall'ultimo scambio.</li>
               <li>Newsletter: fino alla disiscrizione; poi solo l'indirizzo in lista di esclusione, finché non chiedi di cancellarlo.</li>
               <li>Google Analytics: 14 mesi; cookie: 13 mesi.</li>
+              <li>Cookie di marketing di Google Ads e Meta: 90 giorni.</li>
               <li>Scelta sul banner dei cookie: 6 o 12 mesi, nel tuo browser.</li>
               <li>Registro dei consensi: 24 mesi dalla raccolta.</li>
             </ul>
@@ -402,6 +461,6 @@
 
   <script src="assets/js/script.js?v=20261130"></script>
   <script src="assets/js/motion.js?v=20261130" defer></script>
-  <script src="assets/js/analytics.js?v=20261210b" defer></script>
+  <script src="assets/js/analytics.js?v=20261217" defer></script>
 </body>
 </html>

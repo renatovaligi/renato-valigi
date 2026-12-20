@@ -1108,6 +1108,8 @@ textarea.form-control { min-height: 170px; resize: vertical; }
   bottom: 1rem;
   z-index: 1400;
   max-width: 460px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   padding: 1.25rem 1.35rem 1.2rem;
   font-size: 0.92rem;
   line-height: 1.55;
@@ -1175,3 +1177,12 @@ textarea.form-control { min-height: 170px; resize: vertical; }
     transition-delay: 0s !important;
   }
 }
+
+/* Scelta separata per finalita': compare con "Scegli" o da "Gestisci cookie" */
+.consent-banner__prefs { margin: 0 0 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line-2); }
+.consent-banner__prefs[hidden] { display: none; }
+.consent-banner__opt { display: flex; align-items: flex-start; gap: 0.65rem; margin-bottom: 0.7rem; cursor: pointer; }
+.consent-banner__opt input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--accent); }
+.consent-banner__opt strong { display: block; color: var(--text); }
+.consent-banner__btn--save { width: 100%; margin-top: 0.2rem; }
+.consent-banner__actions .consent-banner__btn { padding-left: 0.4rem; padding-right: 0.4rem; font-size: 1.08rem; }

@@ -22,10 +22,20 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261210b">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217">
   <meta name="theme-color" content="#0b0d10">
   <script>document.documentElement.classList.add("js")</script>
-  <script>try{if(!localStorage.getItem("consent-analytics"))document.documentElement.classList.add("consent-pending")}catch(e){document.documentElement.classList.add("consent-pending")}</script>
+  <!-- Consenso predefinito: tutto negato finche' il visitatore non sceglie -->
+  <script src="/assets/js/consenso.js?v=20261217"></script>
+  <!-- Google Tag Manager: viene caricato solo dopo un consenso -->
+  <script>window.rvCaricaGTM=function(){if(window.rvGTM)return;window.rvGTM=true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PH4PGT5S');};
+  var c=window.rvConsenso&&window.rvConsenso.scelta;if(c&&(c.analytics||c.marketing))window.rvCaricaGTM();</script>
+  <!-- End Google Tag Manager -->
   <link rel="canonical" href="https://renatovaligi.com/blog/jakarta-fast-fashion.html">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","headline":"Jakarta e i tuoi vestiti: il prezzo nascosto del fast fashion","description":"Ho visto con i miei occhi cosa c'è dietro la maglietta da cinque euro, tra le baraccopoli di Jakarta e il fiume Citarum. Un articolo di Renato Valigi.","datePublished":"2026-08","inLanguage":"it-IT","image":"https://renatovaligi.com/assets/img/og-renato-valigi.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://renatovaligi.com/blog/jakarta-fast-fashion.html"},"author":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"},"publisher":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"}}
@@ -39,10 +49,16 @@
        pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
        <head> non trova la scelta mancante e aggiunge .consent-pending. -->
   <div class="consent-banner" role="region" aria-label="Preferenze cookie">
-    <p class="consent-banner__title">Cookie e statistiche</p>
-    <p class="consent-banner__text">Questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli, ma solo con il tuo consenso. Se rifiuti, non viene installato nessun cookie di analisi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <p class="consent-banner__title">Cookie, statistiche e marketing</p>
+    <p class="consent-banner__text">Con il tuo consenso questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli e, come scelta separata, gli strumenti di Google Ads e di Meta per misurare i risultati delle campagne pubblicitarie. Se rifiuti non viene installato nessun cookie e non parte nessuna richiesta verso questi servizi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__prefs" hidden>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="analytics"><span><strong>Statistiche</strong> Google Analytics 4: visite e letture in forma aggregata.</span></label>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="marketing"><span><strong>Marketing</strong> Google Ads e Pixel di Meta: misurazione delle campagne pubblicitarie.</span></label>
+      <button type="button" class="consent-banner__btn consent-banner__btn--save" data-consent="custom">Salva la scelta</button>
+    </div>
     <div class="consent-banner__actions">
       <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent-prefs aria-expanded="false">Scegli</button>
       <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
     </div>
   </div>
@@ -409,6 +425,6 @@
 
   <script src="../assets/js/script.js?v=20261130"></script>
   <script src="../assets/js/motion.js?v=20261130" defer></script>
-  <script src="../assets/js/analytics.js?v=20261210b" defer></script>
+  <script src="../assets/js/analytics.js?v=20261217" defer></script>
 </body>
 </html>

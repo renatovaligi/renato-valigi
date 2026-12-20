@@ -1,34 +1,27 @@
 /* =============================================================
    analytics.js
-   Consenso ai cookie e Google Analytics 4.
+   Banner dei cookie, registro dei consensi ed eventi del sito.
 
-   - Google Analytics viene scaricato SOLO dopo che l'utente ha cliccato
-     "Accetta". Prima di quel momento non parte nessuna richiesta a Google
-     e non viene installato nessun cookie (blocco preventivo).
-   - La scelta si cambia in ogni momento dal link "Gestisci cookie" nel footer.
-   - Ogni accettazione viene annotata nel registro dei consensi (un Foglio
-     Google privato): data e ora, un codice casuale, la versione
-     dell'informativa e la pagina. Nessun IP, nessun dato identificativo.
-     I rifiuti non vengono annotati: non c'e' niente da dimostrare quando
-     non viene installato nulla.
-   - Se cambia la versione dell'informativa, i consensi raccolti con la
-     versione precedente decadono e il banner ricompare.
-   - Se GA_MEASUREMENT_ID e' ancora quello di esempio, questo file non fa
-     nulla: niente banner, niente tracciamento.
-
-   PER ATTIVARLO: sostituisci G-MRQT8MXG85 con il tuo ID di misurazione
-   (Google Analytics > Amministrazione > Flussi di dati > il tuo sito).
+   - La scelta e' separata per due finalita': statistiche (Google
+     Analytics 4) e marketing (Google Ads e Pixel di Meta).
+   - Il consenso predefinito e la scelta salvata li gestisce consenso.js,
+     caricato nell'<head>. Google Tag Manager viene caricato solo dopo
+     che almeno un consenso e' stato dato: prima non parte nessuna
+     richiesta verso Google o Meta e non viene installato nessun cookie.
+   - I tag (GA4, Google Ads, Meta) stanno dentro Google Tag Manager e
+     ognuno parte solo con il consenso della propria finalita'.
+   - Ogni consenso viene annotato nel registro (un Foglio Google
+     privato): data e ora, un codice casuale, la versione
+     dell'informativa, la pagina e le finalita' accettate. Nessun IP,
+     nessun dato identificativo. I rifiuti non vengono annotati.
+   - La scelta si cambia in ogni momento dal link "Gestisci cookie"
+     nel footer.
    ============================================================= */
 (function () {
   "use strict";
 
-  var GA_MEASUREMENT_ID = "G-MRQT8MXG85";
-
-  if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || /^G-X+$/.test(GA_MEASUREMENT_ID)) { return; }
-
-  /* Versione dell'informativa. Cambiala ogni volta che modifichi la sezione
-     cookie di privacy.html: i consensi vecchi decadono e il banner ritorna. */
-  var INFORMATIVA_VERSIONE = "2026-12-10";
+  var consenso = window.rvConsenso;
+  if (!consenso) { return; }
 
   /* Registro dei consensi: applicazione web Apps Script che accoda una riga
      al Foglio "Registro consensi cookie - renatovaligi.com".
@@ -36,33 +29,16 @@
   var REGISTRO_URL = "https://script.google.com/macros/s/AKfycbxWPAfg9oHKWnBRKM2LAaMOVDeDMQdYajsbWAjc9uLG0HBrU76YwvgZyfTOcbmEwSH1Dg/exec";
 
   var doc = document;
-  var STORAGE_KEY = "consent-analytics";
-  var DAY = 86400000;
-  var RENEW_DENIED = 183 * DAY;   // dopo un rifiuto non richiedo prima di 6 mesi
-  var RENEW_GRANTED = 365 * DAY;  // dopo un'accettazione richiedo dopo 12 mesi
-  /* Il testo del banner, il link all'informativa e i pulsanti stanno
-     nell'HTML di ogni pagina, non qui. */
-  var gaLoaded = false;
+  var scelta = consenso.scelta;   // null finche' il visitatore non sceglie
 
   /* ----- Scelta salvata ------------------------------------ */
-  function readChoice() {
+  function saveChoice(nuova, id) {
     try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      var data = JSON.parse(raw);
-      if (data.versione !== INFORMATIVA_VERSIONE) return null;
-      var maxAge = data.value === "granted" ? RENEW_GRANTED : RENEW_DENIED;
-      if (!data.time || Date.now() - data.time > maxAge) return null;
-      return data.value;
-    } catch (e) { return null; }
-  }
-
-  function saveChoice(value, id) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        value: value,
+      window.localStorage.setItem(consenso.chiave, JSON.stringify({
+        value: nuova.analytics ? "granted" : "denied",
+        marketing: nuova.marketing ? "granted" : "denied",
         time: Date.now(),
-        versione: INFORMATIVA_VERSIONE,
+        versione: consenso.versione,
         id: id || ""
       }));
     } catch (e) { /* storage non disponibile: la scelta vale solo per questa pagina */ }
@@ -81,12 +57,16 @@
     return String(Date.now()) + "-" + Math.random().toString(16).slice(2, 10);
   }
 
-  function registra(id) {
+  function registra(id, nuova) {
     if (!REGISTRO_URL) return;
+    var finalita = [];
+    if (nuova.analytics) finalita.push("statistiche");
+    if (nuova.marketing) finalita.push("marketing");
     var corpo = JSON.stringify({
       id: id,
-      versione: INFORMATIVA_VERSIONE,
-      pagina: window.location.pathname
+      versione: consenso.versione,
+      pagina: window.location.pathname,
+      finalita: finalita.join("+")
     });
     try {
       if (navigator.sendBeacon) {
@@ -97,34 +77,7 @@
     } catch (e) { /* il registro non deve mai bloccare la navigazione */ }
   }
 
-  /* ----- Google Analytics ---------------------------------- */
-  function loadGA() {
-    if (gaLoaded) return;
-    gaLoaded = true;
-    window["ga-disable-" + GA_MEASUREMENT_ID] = false;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-
-    window.gtag("consent", "default", {
-      analytics_storage: "granted",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied"
-    });
-    window.gtag("js", new Date());
-    window.gtag("config", GA_MEASUREMENT_ID, {
-      anonymize_ip: true,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_expires: 34128000          // 13 mesi
-    });
-
-    var s = doc.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
-    doc.head.appendChild(s);
-  }
-
+  /* ----- Cookie da togliere quando un consenso manca -------- */
   function deleteCookie(name) {
     var host = window.location.hostname;
     var parts = host.split(".");
@@ -135,47 +88,96 @@
     });
   }
 
-  function stopGA() {
-    window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+  function pulisciCookie(nuova) {
     doc.cookie.split(";").forEach(function (c) {
       var name = c.split("=")[0].trim();
-      if (name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid") { deleteCookie(name); }
+      var statistiche = name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid";
+      var marketing = name.indexOf("_gcl_") === 0 || name === "_fbp" || name === "_fbc";
+      if ((statistiche && !nuova.analytics) || (marketing && !nuova.marketing)) { deleteCookie(name); }
     });
   }
 
+  /* ----- Eventi verso Google Tag Manager ------------------- */
+  /* Ogni evento finisce nel dataLayer: e' Tag Manager a decidere se e a
+     chi inviarlo, in base al consenso. I campi non usati vengono azzerati
+     perche' il dataLayer ricorda i valori dell'evento precedente. */
+  var CAMPI = ["article", "source", "label", "destination", "project", "area", "filter", "form", "percent"];
+
   function track(name, params) {
-    if (!gaLoaded || typeof window.gtag !== "function") return;
-    window.gtag("event", name, params || {});
+    if (!scelta || !(scelta.analytics || scelta.marketing)) return;
+    var evento = { event: name };
+    CAMPI.forEach(function (campo) { evento[campo] = undefined; });
+    Object.keys(params || {}).forEach(function (campo) { evento[campo] = params[campo]; });
+    window.dataLayer.push(evento);
   }
 
   /* ----- Banner -------------------------------------------- */
   /* Il markup del banner e' scritto nell'HTML di ogni pagina: qui si decide
-     solo se mostrarlo, togliendo o rimettendo .consent-pending su <html>.
-     Lo script inline in <head> lo mostra gia' al primo disegno quando non
-     c'e' nessuna scelta salvata. */
+     solo se mostrarlo, togliendo o rimettendo .consent-pending su <html>. */
   var PENDING = "consent-pending";
+
+  function prefs() { return doc.querySelector(".consent-banner__prefs"); }
+
+  function mostraPrefs(aperto) {
+    var box = prefs();
+    if (!box) return;
+    box.hidden = !aperto;
+    var btn = doc.querySelector("[data-consent-prefs]");
+    if (btn) { btn.setAttribute("aria-expanded", aperto ? "true" : "false"); }
+    if (aperto) {
+      Array.prototype.forEach.call(box.querySelectorAll("[data-consent-cat]"), function (input) {
+        input.checked = !!(scelta && scelta[input.getAttribute("data-consent-cat")]);
+      });
+    }
+  }
 
   function closeBanner() {
     doc.documentElement.classList.remove(PENDING);
-  }
-
-  function decide(value) {
-    var id = value === "granted" ? nuovoId() : "";
-    saveChoice(value, id);
-    if (value === "granted") { loadGA(); registra(id); } else { stopGA(); }
-    closeBanner();
-    doc.dispatchEvent(new CustomEvent("consent:decided", { detail: { value: value } }));
+    mostraPrefs(false);
   }
 
   function showBanner() {
     doc.documentElement.classList.add(PENDING);
   }
 
+  function decide(nuova) {
+    var qualcosa = nuova.analytics || nuova.marketing;
+    var id = qualcosa ? nuovoId() : "";
+    saveChoice(nuova, id);
+    if (qualcosa) { registra(id, nuova); }
+    pulisciCookie(nuova);
+    scelta = nuova;
+    closeBanner();
+
+    /* Se Tag Manager era gia' in pagina con una scelta diversa, ricarico:
+       i tag ripartono da zero con i soli consensi validi adesso. */
+    if (window.rvGTM) { window.location.reload(); return; }
+
+    consenso.aggiorna(nuova);
+    if (qualcosa && typeof window.rvCaricaGTM === "function") { window.rvCaricaGTM(); }
+    doc.dispatchEvent(new CustomEvent("consent:decided", { detail: nuova }));
+  }
+
   /* I pulsanti stanno nell'HTML fin dall'inizio: ascolto sul documento, cosi'
      funzionano appena questo file viene eseguito, senza doverli ricollegare. */
   doc.addEventListener("click", function (e) {
-    var btn = e.target.closest ? e.target.closest("[data-consent]") : null;
-    if (btn) { decide(btn.getAttribute("data-consent")); }
+    if (!e.target.closest) return;
+
+    var apri = e.target.closest("[data-consent-prefs]");
+    if (apri) { mostraPrefs(prefs() ? prefs().hidden : false); return; }
+
+    var btn = e.target.closest("[data-consent]");
+    if (!btn) return;
+    var tipo = btn.getAttribute("data-consent");
+    if (tipo === "granted") { decide({ analytics: true, marketing: true }); }
+    else if (tipo === "denied") { decide({ analytics: false, marketing: false }); }
+    else {
+      var nuova = { analytics: false, marketing: false };
+      Array.prototype.forEach.call(doc.querySelectorAll("[data-consent-cat]"), function (input) {
+        nuova[input.getAttribute("data-consent-cat")] = input.checked;
+      });
+      decide(nuova);
+    }
   });
 
   /* ----- Link "Gestisci cookie" nel footer ----------------- */
@@ -190,7 +192,7 @@
 
   doc.addEventListener("click", function (e) {
     var opener = e.target.closest ? e.target.closest("[data-consent-open]") : null;
-    if (opener) { e.preventDefault(); showBanner(); }
+    if (opener) { e.preventDefault(); showBanner(); mostraPrefs(true); }
   });
 
   /* ----- Eventi personalizzati ----------------------------- */
@@ -268,25 +270,13 @@
   }
 
   /* ----- Avvio --------------------------------------------- */
-  /* Il banner lo mostra gia' lo script inline in <head>, al primo disegno
-     della pagina: chiedere il consenso dopo che il visitatore ha iniziato a
-     leggere non e' chiedere il consenso prima. Questo file arriva subito dopo
-     e conferma o corregge quella decisione, perche' solo qui si conosce la
-     versione dell'informativa e la scadenza della scelta. */
-  function avvioConsenso() {
-    var choice = readChoice();
-    if (choice === "granted") { loadGA(); }
-    else if (choice === "denied") { stopGA(); }
-    else { showBanner(); }
-  }
-
-  /* Il resto (link nel footer, eventi) ha bisogno della pagina completa. */
+  /* Il banner e la scelta salvata li ha gia' sistemati consenso.js
+     nell'<head>, al primo disegno della pagina. Qui restano il link nel
+     footer e gli eventi, che hanno bisogno della pagina completa. */
   function avvioInterfaccia() {
     addFooterLink();
     initEvents();
   }
-
-  avvioConsenso();
 
   if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", avvioInterfaccia); } else { avvioInterfaccia(); }
 })();
