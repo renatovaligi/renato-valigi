@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match analyst nel basket: come i dati diventano scelte - Blog di Renato Valigi</title>
+  <meta name="description" content="Come lavora un match analyst nel basket: cosa si raccoglie, come possessi e Four Factors diventano decisioni per lo staff e quali sono i limiti dei dati.">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Match analyst nel basket: come i dati diventano scelte">
+  <meta property="og:description" content="Come lavora un match analyst nel basket: cosa si raccoglie, come possessi e Four Factors diventano decisioni per lo staff e quali sono i limiti dei dati.">
+  <meta property="og:image" content="https://renatovaligi.com/assets/img/og-renato-valigi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Renato Valigi, comunicazione digitale e basket">
+  <meta property="og:url" content="https://renatovaligi.com/blog/match-analyst-basket.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="alternate" type="application/rss+xml" title="Appunti di Renato Valigi" href="/rss.xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261217">
+  <meta name="theme-color" content="#0b0d10">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Consenso predefinito: tutto negato finche' il visitatore non sceglie -->
+  <script src="/assets/js/consenso.js?v=20261217"></script>
+  <!-- Google Tag Manager: viene caricato solo dopo un consenso -->
+  <script>window.rvCaricaGTM=function(){if(window.rvGTM)return;window.rvGTM=true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PH4PGT5S');};
+  var c=window.rvConsenso&&window.rvConsenso.scelta;if(c&&(c.analytics||c.marketing))window.rvCaricaGTM();</script>
+  <!-- End Google Tag Manager -->
+  <link rel="canonical" href="https://renatovaligi.com/blog/match-analyst-basket.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Match analyst nel basket: come i dati diventano scelte","description":"Come lavora un match analyst nel basket: cosa si raccoglie, come possessi e Four Factors diventano decisioni per lo staff e quali sono i limiti dei dati.","datePublished":"2026-12-29","inLanguage":"it-IT","image":"https://renatovaligi.com/assets/img/og-renato-valigi.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://renatovaligi.com/blog/match-analyst-basket.html"},"author":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"},"publisher":{"@type":"Person","name":"Renato Valigi","url":"https://renatovaligi.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://renatovaligi.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://renatovaligi.com/blog.html"},{"@type":"ListItem","position":3,"name":"Match analyst nel basket: come i dati diventano scelte"}]}
+  </script>
+</head>
+<body>
+  <!-- Banner cookie scritto nell'HTML: cosi' e' gia' li' al primo disegno della
+       pagina, senza aspettare JavaScript. Resta nascosto finche' lo script in
+       <head> non trova la scelta mancante e aggiunge .consent-pending. -->
+  <div class="consent-banner" role="region" aria-label="Preferenze cookie">
+    <p class="consent-banner__title">Cookie, statistiche e marketing</p>
+    <p class="consent-banner__text">Con il tuo consenso questo sito usa Google Analytics per misurare in forma aggregata le visite e la lettura degli articoli e, come scelta separata, gli strumenti di Google Ads e di Meta per misurare i risultati delle campagne pubblicitarie. Se rifiuti non viene installato nessun cookie e non parte nessuna richiesta verso questi servizi. Puoi cambiare scelta in qualsiasi momento da "Gestisci cookie" in fondo alla pagina. <a href="/privacy.html#cookie">Informativa</a></p>
+    <div class="consent-banner__prefs" hidden>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="analytics"><span><strong>Statistiche</strong> Google Analytics 4: visite e letture in forma aggregata.</span></label>
+      <label class="consent-banner__opt"><input type="checkbox" data-consent-cat="marketing"><span><strong>Marketing</strong> Google Ads e Pixel di Meta: misurazione delle campagne pubblicitarie.</span></label>
+      <button type="button" class="consent-banner__btn consent-banner__btn--save" data-consent="custom">Salva la scelta</button>
+    </div>
+    <div class="consent-banner__actions">
+      <button type="button" class="consent-banner__btn" data-consent="denied">Rifiuta</button>
+      <button type="button" class="consent-banner__btn" data-consent-prefs aria-expanded="false">Scegli</button>
+      <button type="button" class="consent-banner__btn" data-consent="granted">Accetta</button>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="container-tight">
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <a class="site-brand" href="../index.html">Renato <span>Valigi</span></a>
+        <input class="nav-toggle-checkbox" type="checkbox" id="nav-toggle" aria-label="Apri il menu">
+        <label class="nav-toggle" for="nav-toggle" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </label>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="../cv.html">Chi sono</a></li>
+          <li><a href="../progetti.html">Progetti</a></li>
+          <li><a href="../blog.html" aria-current="page">Blog</a></li>
+          <li><a href="../prodotti.html">I miei prodotti</a></li>
+          <li><a href="../contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container-tight">
+        <article class="article">
+          <header class="article__header">
+            <p class="section-label"><a href="../blog.html">&larr; Tutti gli articoli</a></p>
+            <h1>Match analyst nel basket: come i dati diventano scelte</h1>
+            <p class="article__meta">
+              di Renato Valigi - dicembre 2026
+            </p>
+          </header>
+
+          <div class="article__body">
+            <p>Quanto ricordi davvero di una partita appena finita? In uno studio del 2008, Peter Laird e Laura Waters hanno fatto guardare 45 minuti di una gara di calcio a un gruppo di allenatori qualificati ed esperti, lasciandoli liberi di prendere appunti. Alla fine hanno ricordato correttamente il 59,2% degli eventi critici. Poco più di metà.</p>
+            <p>Lo studio riguarda il calcio, non la pallacanestro, e va preso per quello che è. Ma chiunque sia stato in panchina riconosce il meccanismo: la memoria sceglie, e di solito sceglie l'ultima palla persa, il fischio che ci ha fatto arrabbiare, il tiro sbagliato dal giocatore su cui avevamo già un dubbio.</p>
+            <p>Il match analyst nel basket esiste per questo. Alleno in Serie C e ho fatto il match analyst, e in questo articolo provo a spiegare come lavora chi sta dietro ai numeri: cosa si raccoglie, come un conteggio diventa una decisione per lo staff e, soprattutto, dove i dati smettono di essere utili. Senza formule magiche, perché non ce ne sono.</p>
+            <h2>Cosa fa davvero un match analyst nel basket</h2>
+            <p>L'immagine più diffusa è quella di una persona che "fa le statistiche". È riduttiva. Il lavoro, per come lo intendo io, è una catena di tre passaggi:</p>
+            <ul>
+            <li><strong>Osservare e registrare</strong> quello che succede, con regole chiare e sempre uguali.</li>
+            <li><strong>Trasformare</strong> i conteggi in informazioni confrontabili tra partite, quintetti e avversari.</li>
+            <li><strong>Consegnare</strong> allo staff poche cose leggibili, nel momento in cui servono.</li>
+            </ul>
+            <p>Il terzo passaggio è quello che decide se il resto è servito a qualcosa. Un file con quaranta colonne che nessuno apre il martedì non è analisi: è archivio.</p>
+            <p>C'è poi una distinzione che conviene fare subito. Lo statistico ufficiale di una gara e il match analyst di una squadra non fanno lo stesso mestiere. Il primo registra per tutti, con un regolamento. Il secondo registra per il proprio allenatore, con le domande del proprio allenatore.</p>
+            <h2>Cosa si raccoglie: tre livelli di dato</h2>
+            <h3>Il tabellino e le sue regole</h3>
+            <p>Il primo livello è quello che tutti conoscono: tiri, rimbalzi, assist, palle perse, falli. Sembra materiale oggettivo, e in buona parte lo è, perché dietro c'è un documento preciso. Il <em>FIBA Statisticians' Manual</em> (edizione 2024) apre dicendo che il compito dello statistico è registrare ciò che è accaduto in campo, e che le linee guida servono a ridurre il più possibile il lavoro di supposizione.</p>
+            <p>Vale la pena leggerlo almeno una volta, perché chiarisce cose che in palestra diamo per scontate. Un esempio: per il manuale un rimbalzo offensivo dopo un tiro sbagliato non apre un nuovo possesso, lo prolunga. È un dettaglio che cambia il modo in cui si contano le occasioni di una squadra.</p>
+            <h3>Il tagging: gli eventi che sceglie lo staff</h3>
+            <p>Il secondo livello è quello che il tabellino non vede. Come nasce un tiro: da pick and roll, da uscita dai blocchi, da contropiede, da rimbalzo offensivo? Che difesa c'era? Chi era in campo? Queste informazioni esistono solo se qualcuno le "tagga", cioè le marca mentre succedono o rivedendo il video.</p>
+            <p>Qui la scelta di cosa raccogliere è già una scelta tecnica. Se lo staff lavora da settimane sulla difesa del pick and roll, ha senso segnare ogni pick and roll subito e come è stato difeso. Se non ci lavora, quel tag è rumore.</p>
+            <p>È il problema che ho cercato di affrontare con <a href="https://tagup.it" target="_blank" rel="noopener">TagUp</a>, una piattaforma di sports intelligence per il basket che ho ideato io, e lo dico subito per trasparenza. Il sito la descrive così: si registrano le azioni con un tocco sul tablet durante la partita, con pulsanti, nomi e colori personalizzabili, e le statistiche su propri giocatori e avversari si generano a partire da quei tag. Il principio, al di là dello strumento, è che i pulsanti li decide lo staff, non il software.</p>
+            <h3>Il video, che tiene insieme tutto</h3>
+            <p>Il terzo livello è il video. Un numero senza clip resta un'opinione con la virgola. Dire a un giocatore che ha perso quattro palloni è un'informazione; fargli vedere le quattro azioni in fila, una dopo l'altra, è un'altra cosa. Il tag serve proprio a questo: a ritrovare in pochi secondi le azioni che contano, senza riguardare quaranta minuti.</p>
+            <h2>Dal conteggio al possesso: la prima trasformazione</h2>
+            <p>Il passaggio che separa "fare le statistiche" dal fare analisi ha un nome semplice: possesso.</p>
+            <p>Nel 2007 Justin Kubatko, Dean Oliver, Kevin Pelton e Dan Rosenbaum hanno pubblicato sul <em>Journal of Quantitative Analysis in Sports</em> un articolo che ancora oggi è un punto di partenza. L'idea centrale è che in una partita le due squadre hanno, in pratica, lo stesso numero di possessi. Quindi non vince chi ha più occasioni: vince chi le usa meglio.</p>
+            <p>Da qui nascono gli indicatori "per 100 possessi". Il glossario di Basketball-Reference definisce l'offensive rating di squadra come i punti segnati ogni 100 possessi, e il defensive rating come i punti concessi ogni 100 possessi. I possessi di solito si stimano a partire da tiri, tiri liberi, rimbalzi offensivi e palle perse.</p>
+            <h3>Un esempio per fare i conti</h3>
+            <p>I numeri che seguono sono inventati, servono solo a mostrare il ragionamento. Due squadre segnano entrambe 80 punti. La prima in 70 possessi, la seconda in 85.</p>
+            <ul>
+            <li>Squadra A: 80 punti in 70 possessi, cioè circa 114 punti ogni 100 possessi.</li>
+            <li>Squadra B: 80 punti in 85 possessi, cioè circa 94 punti ogni 100 possessi.</li>
+            </ul>
+            <p>Sul tabellone sono lo stesso attacco. In realtà la prima ha attaccato molto meglio, a un ritmo più lento. Chi guarda solo i punti segnati non lo vede.</p>
+            <h3>I Four Factors</h3>
+            <p>Per capire <em>perché</em> un attacco rende, Dean Oliver ha proposto quattro fattori. Basketball-Reference li riassume così, con i pesi approssimativi che Oliver ha assegnato:</p>
+            <ol>
+            <li><strong>Tiro</strong> (circa 40%), misurato con la percentuale effettiva dal campo, che dà al tiro da tre il valore in più che ha.</li>
+            <li><strong>Palle perse</strong> (circa 25%), in rapporto alle giocate.</li>
+            <li><strong>Rimbalzi</strong> (circa 20%), come quota dei rimbalzi disponibili e non come totale.</li>
+            <li><strong>Tiri liberi</strong> (circa 15%), in rapporto ai tiri tentati.</li>
+            </ol>
+            <p>Valgono per l'attacco e per la difesa, quindi diventano otto. I pesi sono indicativi e la stessa pagina non spiega come siano stati calcolati: io li uso come ordine di priorità, non come una legge.</p>
+            <p>Il bello di questo schema è che si può applicare con carta, penna e un tabellino. Non servono telecamere sul soffitto.</p>
+            <h2>Dal numero alla decisione: come arriva allo staff</h2>
+            <h3>Prima la domanda, poi l'indicatore</h3>
+            <p>L'errore più comune è partire dai dati disponibili invece che dalla domanda. Una revisione sistematica pubblicata nel 2026 sul <em>Journal of Sports Science and Medicine</em> (Liu e colleghi, 16 studi analizzati) lascia emergere dalla discussione un'indicazione molto pratica: gli indicatori non sono intercambiabili, e prima di sceglierne uno bisogna aver definito con chiarezza la domanda tattica.</p>
+            <p>Tradotto in palestra: "come siamo andati?" non è una domanda. "Quanti tiri aperti concediamo quando cambiamo sui blocchi?" lo è.</p>
+            <h3>Poche cose, dette bene</h3>
+            <p>Un report utile, per come lo costruisco io, sta in una pagina e risponde a tre o quattro domande concordate prima con l'allenatore. Di solito contiene:</p>
+            <ul>
+            <li>i quattro fattori nostri e dell'avversario, per capire dove si è decisa la partita;</li>
+            <li>due o tre voci legate a quello su cui si è lavorato in settimana;</li>
+            <li>un elenco corto di clip, già tagliate, per ogni punto.</li>
+            </ul>
+            <p>Tutto il resto resta nel file, a disposizione di chi lo chiede. Con i giocatori si scende ancora: un numero, una clip, una frase.</p>
+            <h3>Il momento conta quanto il contenuto</h3>
+            <p>Lo stesso dato vale in modo diverso a seconda di quando arriva. Durante la partita serve una cosa sola, detta in dieci secondi: i falli, un accoppiamento che sta soffrendo, le palle perse del quarto. Il giorno dopo c'è spazio per il report. A metà settimana i numeri servono a preparare l'avversario.</p>
+            <p>Mescolare i tre momenti è il modo più rapido per farsi ignorare. Un'analisi perfetta consegnata tardi, per chi deve decidere, è come se non esistesse.</p>
+            <h3>Chi decide resta l'allenatore</h3>
+            <p>Il dato non sceglie il quintetto e non chiama il timeout. Restringe il campo delle ipotesi. Se l'allenatore pensa che la squadra abbia perso a rimbalzo e i numeri dicono che il problema erano le palle perse, il lavoro dell'analista è mettere quel dubbio sul tavolo, con le clip. Poi la scelta è di chi ha la responsabilità della squadra, e deve restare sua.</p>
+            <h2>I limiti: cosa i dati non dicono</h2>
+            <p>Questa è la parte che mi interessa di più, perché è quella di cui si parla meno.</p>
+            <h3>Il contesto che manca</h3>
+            <p>Nel 2022 Sarmento e colleghi hanno pubblicato su <em>Sports Medicine - Open</em> una revisione di revisioni sulla match analysis negli sport di squadra: 24 lavori di sintesi, di cui tre dedicati solo al basket. Un dato colpisce: in 11 su 24 non compariva alcun fattore di contesto, e la qualità dell'avversario era considerata solo in due.</p>
+            <p>Eppure chi allena sa che venti punti segnati contro l'ultima in classifica e venti segnati contro la prima non sono la stessa cosa. Gli autori fanno notare anche un altro punto: quasi tutti gli studi sono fotografie di un momento, quindi molte analisi presentate come "predittive" in realtà descrivono quello che è già successo.</p>
+            <h3>Lo stesso numero, due storie diverse</h3>
+            <p>La revisione del 2026 citata prima lo dice in modo netto: gli indicatori descrivono comportamenti osservabili, non misurano direttamente l'efficacia tattica. Un tiro aperto può nascere da un buon movimento senza palla oppure da una rotazione difensiva arrivata tardi. Il numero è identico, la correzione da fare in allenamento è opposta.</p>
+            <h3>Campioni piccoli e categorie diverse</h3>
+            <p>Sempre in quella revisione, 10 studi su 16 usavano solo dati NBA; uno soltanto riguardava la Serie C italiana. È un promemoria utile: buona parte di quello che leggiamo sull'analisi del basket nasce in un contesto con 48 minuti di gioco, atleti e risorse che non somigliano ai nostri. Non vuol dire che non valga. Vuol dire che va verificato sul proprio campo.</p>
+            <p>C'è poi una questione di semplice buon senso statistico. Tre partite non fanno una tendenza, e la percentuale da tre di un giocatore su dodici tiri racconta molto poco. Più il campione è piccolo, più conviene parlare di indizi e meno di conclusioni.</p>
+            <h3>Il giudizio di chi registra</h3>
+            <p>Anche il dato più "ufficiale" passa da una persona. Il manuale FIBA lo ammette senza giri di parole: per le situazioni non previste lo statistico deve usare il proprio giudizio. Per assegnare una stoppata, per esempio, la traiettoria del tiro deve essere alterata in modo apprezzabile, e "apprezzabile" lo decide chi guarda.</p>
+            <p>Se cambia la persona che tagga, o cambia la regola a metà stagione, i numeri prima e dopo non sono più confrontabili. Meglio dieci voci registrate sempre allo stesso modo che trenta registrate a sentimento.</p>
+            <h3>Carico e fatica: un capitolo a parte</h3>
+            <p>Accanto ai dati di partita ci sono quelli di allenamento. Il più diffuso, perché non richiede strumenti, è la percezione dello sforzo riferita all'intera seduta, il metodo session-RPE. Lo studio di riferimento è quello di Carl Foster e colleghi del 2001, che lo ha confrontato con un metodo basato sulla frequenza cardiaca anche durante l'allenamento di basket, trovando una relazione coerente tra i due e concludendo che è un modo valido di quantificare l'allenamento. Gli stessi autori segnalano però che i punteggi assoluti dei due metodi non coincidono.</p>
+            <p>È un dato che si raccoglie con poco, ma qui mi fermo volutamente. Le decisioni su salute, infortuni e gestione dei carichi spettano a medici, fisioterapisti e preparatori: un numero in più aiuta la conversazione, non la sostituisce.</p>
+            <h2>Da dove partire se non hai uno staff da Eurolega</h2>
+            <p>La maggior parte delle società non ha un analista a tempo pieno. Si può cominciare lo stesso, con un metodo leggero:</p>
+            <ol>
+            <li><strong>Scegli tre domande</strong> per il prossimo mese, insieme all'allenatore. Non di più.</li>
+            <li><strong>Conta i possessi</strong>, anche a mano, e ragiona per 100 possessi invece che per totali.</li>
+            <li><strong>Guarda i quattro fattori</strong> tuoi e dell'avversario dopo ogni gara.</li>
+            <li><strong>Scrivi le regole di registrazione</strong> su un foglio e non cambiarle a stagione in corso.</li>
+            <li><strong>Lega ogni numero a una clip</strong>. Se non hai il video, almeno annota il minuto.</li>
+            <li><strong>Annota il contesto</strong>: avversario, assenze, punteggio nei momenti chiave.</li>
+            <li><strong>Consegna una pagina</strong>, non un archivio.</li>
+            </ol>
+            <p>Dopo un mese, rileggi le tre domande. Se i dati raccolti non hanno cambiato nemmeno un allenamento, il problema non è la quantità di dati: sono le domande.</p>
+            <h2>In sintesi</h2>
+            <p>Il match analyst nel basket non è la persona che porta più numeri, è quella che ne porta meno e più utili. Il lavoro parte da una registrazione fatta con regole stabili, passa dal possesso come unità di misura e arriva allo staff sotto forma di poche risposte collegate a un video.</p>
+            <p>I dati aiutano a ricordare meglio di quanto la memoria riesca a fare da sola, e a discutere su fatti invece che su impressioni. Non spiegano tutto: ignorano spesso il contesto, dipendono da chi li raccoglie e, su campioni piccoli, ingannano con facilità. Tenerlo presente non toglie valore all'analisi. La rende credibile.</p>
+            <p><strong>E adesso tocca a te.</strong> Alla prossima partita prova una cosa sola: conta i possessi della tua squadra e calcola i punti ogni 100. Poi scrivimi su LinkedIn com'è andata e quale domanda ti è venuta guardando quel numero: è da lì che parte il prossimo articolo della rubrica "Dati e sport".</p>
+            <p><strong>Questo articolo è in collaborazione con TagUp.</strong> <a href="https://tagup.it" target="_blank" rel="noopener">TagUp</a> è una piattaforma di sports intelligence per il basket: tagging, statistiche, scouting e RPE dopo la seduta. È un progetto ideato da me, Renato Valigi, e per questo lo dichiaro in modo esplicito: quando ne parlo sono di parte. In questo periodo l'app è in prova gratuita con funzioni limitate e, come indica il sito, pacchetti e funzioni possono ancora cambiare.</p>
+
+            <p class="form-hint">
+              Fonti: Laird P., Waters L. (2008), Eyewitness Recollection of Sport Coaches,
+              International Journal of Performance Analysis in Sport, 8(1), 76-84:
+              <a href="https://napier-repository.worktribe.com/output/813804/eyewitness-recollection-of-sport-coaches" target="_blank" rel="noopener">scheda dello studio</a>;
+              <a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-statisticians-manual-2024.pdf" target="_blank" rel="noopener">FIBA Statisticians' Manual 2024</a>, versione 1.0;
+              Kubatko J., Oliver D., Pelton K., Rosenbaum D.T. (2007), A Starting Point for Analyzing Basketball Statistics,
+              Journal of Quantitative Analysis in Sports, 3(3):
+              <a href="https://www.degruyterbrill.com/document/doi/10.2202/1559-0410.1070/html" target="_blank" rel="noopener">pagina dell'articolo</a>;
+              Basketball-Reference,
+              <a href="https://basketball-reference.com/about/factors.html" target="_blank" rel="noopener">Four Factors</a> e
+              <a href="https://www.basketball-reference.com/about/glossary.html" target="_blank" rel="noopener">Glossary</a>;
+              Sarmento H. e colleghi (2022), Match Analysis in Team Ball Sports, Sports Medicine - Open, 8, 66:
+              <a href="https://link.springer.com/doi/10.1186/s40798-022-00454-7" target="_blank" rel="noopener">articolo</a>;
+              Liu Y. e colleghi (2026), Beyond Traditional Metrics, Journal of Sports Science and Medicine, 25, 586-605:
+              <a href="https://www.jssm.org/jssm-25-586.xml-Fulltext" target="_blank" rel="noopener">articolo</a>;
+              Foster C. e colleghi (2001), A New Approach to Monitoring Exercise Training,
+              Journal of Strength and Conditioning Research, 15(1), 109-115:
+              <a href="https://pubmed.ncbi.nlm.nih.gov/11708692/" target="_blank" rel="noopener">PubMed</a>;
+              <a href="https://tagup.it" target="_blank" rel="noopener">TagUp</a>
+              (tutte consultate il 27 dicembre 2026).
+            </p>
+          </div>
+
+
+          <aside class="related" aria-labelledby="related-match-analyst-basket">
+            <h2 id="related-match-analyst-basket">Da leggere anche</h2>
+            <ul class="related__list">
+            <li>
+              <a class="related__row" href="email-marketing-societa-sportiva.html">
+                <span class="related__date">nov 2026</span>
+                <span class="related__title">Email marketing per una società sportiva: da dove partire</span>
+              </a>
+            </li>
+            <li>
+              <a class="related__row" href="fan-engagement-basket.html">
+                <span class="related__date">ott 2026</span>
+                <span class="related__title">Dal matchday a ogni giorno: il fan engagement nel basket</span>
+              </a>
+            </li>
+            </ul>
+          </aside>
+          <hr>
+          <p><a href="../blog.html">&larr; Torna al blog</a> &nbsp;&middot;&nbsp; <a href="../contatti.html">Parliamone &rarr;</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-tight">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Renato <span>Valigi</span></p>
+          <p>Comunicazione, digital marketing e sport.</p>
+        </div>
+        <ul class="icon-row">
+          <li>
+            <a href="https://www.linkedin.com/in/renatovaligi/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="7.5" cy="7" r="1" fill="currentColor" stroke="none"/><line x1="7.5" y1="10.5" x2="7.5" y2="17"/><line x1="11.5" y1="10.5" x2="11.5" y2="17"/><path d="M11.5 13.2c0-1.5 1-2.7 2.5-2.7s2.5 1.2 2.5 2.7V17"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/valijao_meravigliao/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/rennybreccia" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 8.5h2V5.2c-.4-.05-1.4-.15-2.6-.15-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.3h2.5V21h3.3v-6.05h2.5l.4-3.3h-2.9V9.7c0-.8.2-1.2 1.2-1.2Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/renatovaligi" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../cv.html">Chi sono</a></li>
+        <li><a href="../progetti.html">Progetti</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../prodotti.html">I miei prodotti</a></li>
+        <li><a href="../contatti.html">Contatti</a></li>
+        <li><a href="../privacy.html">Privacy e cookie</a></li>
+        <li><a href="../note-legali.html">Note legali</a></li>
+        <li><a href="https://account.start2impact.it/profile/renato-valigi" target="_blank" rel="noopener">start2impact</a></li>
+        <li class="footer-copy">&copy; 2026 Renato Valigi</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js?v=20261130"></script>
+  <script src="../assets/js/motion.js?v=20261130" defer></script>
+  <script src="../assets/js/analytics.js?v=20261217" defer></script>
+</body>
+</html>
